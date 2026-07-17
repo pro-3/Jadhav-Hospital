@@ -36,7 +36,7 @@ export default function SectionHeading({
       <Reveal delay={0.06}>
         <h2
           className={cn(
-            "text-balance mt-3 text-[34px] leading-[1.12] md:text-[46px]",
+            "text-balance mt-4 text-[34px] leading-[1.1] md:text-[46px]",
             light ? "text-linen" : "text-bark-deep"
           )}
         >
@@ -47,7 +47,7 @@ export default function SectionHeading({
         <Reveal delay={0.12}>
           <p
             className={cn(
-              "mt-5 font-body text-[16px] leading-relaxed",
+              "mt-6 font-body text-[16px] leading-relaxed",
               light ? "text-linen/70" : "text-ink/70"
             )}
           >

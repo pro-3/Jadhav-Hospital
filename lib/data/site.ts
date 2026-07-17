@@ -9,6 +9,7 @@ export const hospital = {
   addressLine: "Jadhav Multispeciality Hospital, Main Road, Karanja Lad, Washim District, Maharashtra 444105",
   phone: "+91 90000 00000",
   emergencyPhone: "+91 90000 00001",
+  whatsappNumber: "919421556715",
   email: "care@jadhavhospital.in",
   hours: "OPD: 9:00 AM – 9:00 PM · Emergency: Open 24 hours",
   mapsUrl: "https://maps.google.com/?q=Karanja+Lad+Maharashtra",

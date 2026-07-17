@@ -102,7 +102,7 @@ export default async function TreatmentPage({
         </ol>
       </nav>
 
-      <section className="mx-auto max-w-4xl px-5 py-14 md:px-8">
+      <section className="mx-auto max-w-4xl px-5 py-16 md:px-8 lg:py-20">
         <Reveal>
           <p className="font-body text-[17px] leading-relaxed text-ink/75">
             {t.overview}
@@ -110,7 +110,7 @@ export default async function TreatmentPage({
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 pb-4 md:px-8">
+      <section className="mx-auto max-w-4xl px-5 pb-8 md:px-8">
         <div className="grid gap-12 sm:grid-cols-2">
           <ListBlock title="Common Symptoms" items={t.symptoms} />
           <ListBlock title="Causes" items={t.causes} />
@@ -119,8 +119,8 @@ export default async function TreatmentPage({
         </div>
       </section>
 
-      <section className="bg-sand mt-16">
-        <div className="mx-auto max-w-4xl px-5 py-16 md:px-8">
+      <section className="mt-20 bg-sand lg:mt-24">
+        <div className="mx-auto max-w-4xl px-5 py-20 md:px-8 lg:py-24">
           <SectionHeading
             eyebrow={`At ${hospital.shortName}`}
             title="Our treatment approach"
@@ -129,7 +129,7 @@ export default async function TreatmentPage({
             <ul className="space-y-3">
               {t.approach.map((item) => (
                 <Reveal key={item}>
-                  <li className="flex items-start gap-3 rounded-xl bg-card p-5 font-body text-[15px] leading-relaxed text-ink/75">
+                  <li className="surface-card flex items-start gap-3 rounded-2xl bg-card p-6 font-body text-[15px] leading-relaxed text-ink/75">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage" />
                     {item}
                   </li>
@@ -140,12 +140,12 @@ export default async function TreatmentPage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 py-16 md:px-8">
+      <section className="mx-auto max-w-4xl px-5 py-20 md:px-8 lg:py-24">
         <SectionHeading eyebrow="Living Well" title="Diet & lifestyle guidance" />
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
           {t.diet.map((item) => (
             <Reveal key={item}>
-              <div className="rounded-xl border border-hairline p-5 font-body text-[14px] leading-relaxed text-ink/70">
+              <div className="rounded-2xl border border-hairline bg-card p-6 font-body text-[14px] leading-relaxed text-ink/70">
                 {item}
               </div>
             </Reveal>
@@ -153,16 +153,16 @@ export default async function TreatmentPage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 py-16 md:px-8">
+      <section className="mx-auto max-w-4xl px-5 py-20 md:px-8 lg:py-24">
         <SectionHeading eyebrow="Questions Patients Ask" title="Frequently asked" />
         <div className="mt-10">
           <FAQ items={t.faqs} />
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 pb-20 md:px-8">
+      <section className="mx-auto max-w-4xl px-5 pb-24 md:px-8">
         <Reveal>
-          <div className="flex gap-3 rounded-2xl bg-sand p-6">
+          <div className="flex gap-3 rounded-[20px] border border-hairline bg-sand p-6">
             <AlertTriangle size={20} className="mt-0.5 shrink-0 text-clay" />
             <p className="font-body text-[13px] leading-relaxed text-ink/60">
               <strong className="text-ink/80">Medical disclaimer:</strong> This
@@ -176,7 +176,7 @@ export default async function TreatmentPage({
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8">
+      <section className="mx-auto max-w-7xl px-5 pb-28 md:px-8 lg:pb-32">
         <SectionHeading eyebrow="Related" title="Other conditions we manage" />
         <div className="mt-10">
           <TreatmentsGrid items={related} />

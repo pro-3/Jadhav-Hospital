@@ -6,8 +6,8 @@ import { treatments } from "@/lib/data/treatments";
 export default function Footer() {
   return (
     <footer className="bg-bark-deep text-linen">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
-        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
+      <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1.1fr] md:gap-10">
           <div>
             <span className="font-display text-2xl">Jadhav</span>
             <p className="mt-1 font-ui text-[11px] uppercase tracking-[0.22em] text-clay-soft">
@@ -28,7 +28,7 @@ export default function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="font-body text-[14px] text-linen/75 transition-colors hover:text-linen"
+                    className="rounded-sm font-body text-[14px] text-linen/75 hover:text-linen"
                   >
                     {l.label}
                   </Link>
@@ -46,7 +46,7 @@ export default function Footer() {
                 <li key={t.slug}>
                   <Link
                     href={`/treatments/${t.slug}`}
-                    className="font-body text-[14px] text-linen/75 transition-colors hover:text-linen"
+                    className="rounded-sm font-body text-[14px] text-linen/75 hover:text-linen"
                   >
                     {t.shortName}
                   </Link>
@@ -90,7 +90,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-linen/10 pt-8 font-ui text-[12px] text-linen/50 md:flex-row">
+        <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-linen/10 pt-8 font-ui text-[12px] text-linen/50 md:flex-row">
           <p>
             © {new Date().getFullYear()} {hospital.name}. All rights reserved.
           </p>

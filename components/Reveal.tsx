@@ -6,7 +6,7 @@ import { ReactNode } from "react";
 export default function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 12,
   className,
   as = "div",
 }: {
@@ -24,7 +24,7 @@ export default function Reveal({
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.7,
+        duration: shouldReduce ? 0.01 : 0.32,
         delay,
         ease: [0.22, 1, 0.36, 1],
       },
@@ -38,7 +38,7 @@ export default function Reveal({
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "-48px" }}
       variants={variants}
     >
       {children}

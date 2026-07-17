@@ -30,10 +30,10 @@ export default function Home() {
           <Reveal>
             <Link
               href="/facilities"
-              className="hidden items-center gap-2 font-ui text-[14px] font-medium text-bark sm:flex"
+              className="text-link group hidden gap-2 font-ui text-[14px] font-medium text-bark sm:flex"
             >
               View all facilities
-              <ArrowRight size={15} />
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </Reveal>
         </div>
@@ -52,10 +52,10 @@ export default function Home() {
             <Reveal>
               <Link
                 href="/treatments"
-                className="hidden items-center gap-2 font-ui text-[14px] font-medium text-bark sm:flex"
+              className="text-link group hidden gap-2 font-ui text-[14px] font-medium text-bark sm:flex"
               >
                 View all treatments
-                <ArrowRight size={15} />
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </Link>
             </Reveal>
           </div>

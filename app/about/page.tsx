@@ -34,7 +34,7 @@ export default function AboutPage() {
         body="Jadhav Multispeciality Hospital began with a single conviction — that quality healthcare shouldn't require a trip to the city."
       />
 
-      <section className="mx-auto max-w-4xl px-5 py-24 md:px-8">
+      <section className="mx-auto max-w-4xl px-5 py-24 md:px-8 lg:py-28">
         <Reveal>
           <p className="font-body text-[18px] leading-relaxed text-ink/75">
             {hospital.name} was founded on the belief that families in{" "}
@@ -55,12 +55,12 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-sand">
-        <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 lg:py-28">
+        <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 lg:py-32">
           <SectionHeading eyebrow="What We Stand For" title="Our values, in practice." />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.08}>
-                <div className="h-full rounded-2xl bg-card p-7">
+                <div className="surface-card h-full rounded-2xl bg-card p-7 md:p-8">
                   <v.icon className="text-sage" size={24} strokeWidth={1.6} />
                   <h3 className="mt-4 font-display text-[18px] text-bark-deep">
                     {v.title}
@@ -75,12 +75,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 py-24 md:px-8 lg:py-28">
+      <section className="mx-auto max-w-4xl px-5 py-24 md:px-8 lg:py-32">
         <SectionHeading eyebrow="Our Journey" title="How we grew — one patient at a time." />
         <div className="mt-14 space-y-0">
           {timeline.map((item, i) => (
             <Reveal key={item.year} delay={i * 0.08}>
-              <div className="flex gap-6 border-t border-hairline py-7 first:border-t-0 md:gap-12">
+              <div className="flex gap-6 border-t border-hairline py-8 first:border-t-0 md:gap-12">
                 <span className="w-28 shrink-0 font-ui text-[13px] uppercase tracking-[0.1em] text-sage-deep md:w-40">
                   {item.year}
                 </span>

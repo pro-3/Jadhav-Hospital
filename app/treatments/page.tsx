@@ -18,7 +18,7 @@ export default function TreatmentsPage() {
         title="A dedicated care path for every condition."
         body="Each treatment area has its own detailed guide — symptoms, causes, our approach, and answers to common questions."
       />
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-24">
+      <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 lg:py-28">
         <TreatmentsGrid items={treatments} />
       </section>
       <CTASection />

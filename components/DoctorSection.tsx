@@ -7,9 +7,9 @@ import Reveal from "./Reveal";
 export default function DoctorSection({ compact = false }: { compact?: boolean }) {
   return (
     <section className="bg-sand">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20 lg:py-32">
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 py-28 md:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-24 lg:py-36">
         <Reveal>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[24px] lg:mx-0">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[20px] shadow-[0_16px_36px_rgba(69,53,41,0.12)] lg:mx-0">
             <Image
               src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=900&auto=format&fit=crop"
               alt="Dr. Sachin Jadhav, Founder and Chief Physician"
@@ -48,7 +48,7 @@ export default function DoctorSection({ compact = false }: { compact?: boolean }
           </div>
 
           <Reveal delay={0.3}>
-            <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {doctor.focusAreas.map((f) => (
                 <li
                   key={f}
@@ -65,10 +65,10 @@ export default function DoctorSection({ compact = false }: { compact?: boolean }
             <Reveal delay={0.36}>
               <Link
                 href="/doctor"
-                className="mt-8 inline-flex items-center gap-2 font-ui text-[14px] font-medium text-bark"
+                className="group mt-8 inline-flex items-center gap-2 rounded-md py-1 font-ui text-[14px] font-medium text-bark hover:text-sage-deep"
               >
                 Read Dr. Jadhav&apos;s full story
-                <ArrowRight size={15} />
+                <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </Link>
             </Reveal>
           )}

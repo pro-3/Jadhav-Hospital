@@ -1,19 +1,52 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { treatments } from "@/lib/data/treatments";
 
 const fieldClass =
-  "w-full rounded-xl border border-hairline bg-linen px-4 py-3.5 font-body text-[15px] text-ink placeholder:text-ink/40 transition-colors focus:border-sage focus:bg-card";
+  "w-full rounded-xl border border-hairline bg-linen px-4 py-3.5 font-body text-[15px] text-ink placeholder:text-ink/40 focus:border-sage focus:bg-card";
 
 export default function AppointmentForm() {
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    const form = e.currentTarget;
+
+    const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+    const phone = (form.elements.namedItem("phone") as HTMLInputElement).value;
+    const department = (
+      form.elements.namedItem("department") as HTMLSelectElement
+    ).value;
+    const date = (form.elements.namedItem("date") as HTMLInputElement).value;
+    const notes = (form.elements.namedItem("notes") as HTMLTextAreaElement).value;
+
+    const message = `🏥 *Appointment Request*
+
+  *Name:* ${name}
+  *Phone:* ${phone}
+  *Department:* ${department || "General Consultation"}
+  *Preferred Date:* ${date || "Not specified"}
+
+  *Reason / Symptoms:*
+  ${notes || "Not provided"}
+
+  Please confirm my appointment. Thank you.`;
+
+    const whatsappNumber = "919421556715"; // Replace with hospital WhatsApp number
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(url, "_blank");
+
     setSubmitted(true);
+
+    form.reset();
   }
 
   if (submitted) {
@@ -28,8 +61,13 @@ export default function AppointmentForm() {
           Request received
         </h3>
         <p className="mt-2 max-w-sm font-body text-[15px] leading-relaxed text-ink/65">
-          Thank you — our front desk will call you shortly to confirm your
-          appointment time.
+          Continue in WhatsApp
+
+          We&apos;ve prepared your appointment request.
+
+          Please press &quot;Send&quot; in WhatsApp to submit it to our hospital.
+
+          Our team will contact you to confirm your appointment.
         </p>
       </motion.div>
     );
@@ -86,7 +124,7 @@ export default function AppointmentForm() {
 
       <button
         type="submit"
-        className="w-full rounded-xl bg-bark py-4 font-ui text-[14px] font-medium text-linen transition-colors hover:bg-sage sm:w-auto sm:px-10"
+        className="w-full rounded-xl bg-bark py-4 font-ui text-[14px] font-medium text-linen shadow-sm shadow-bark/20 hover:-translate-y-0.5 hover:bg-sage hover:shadow-md active:translate-y-0 sm:w-auto sm:px-10"
       >
         Request Appointment
       </button>

@@ -16,6 +16,11 @@
   --color-hairline: #e4d9c8;
   --color-card: #ffffff;
 
+  /* Deliberately restrained elevations: surfaces are separated, never floating. */
+  --shadow-card: 0 1px 2px rgba(69, 53, 41, 0.04), 0 12px 28px rgba(69, 53, 41, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(69, 53, 41, 0.05), 0 18px 36px rgba(69, 53, 41, 0.10);
+  --shadow-float: 0 12px 30px rgba(69, 53, 41, 0.14);
+
   --font-display: var(--font-playfair);
   --font-body: var(--font-inter);
   --font-ui: var(--font-manrope);
@@ -48,6 +53,21 @@ body {
   background: var(--color-linen);
   color: var(--color-ink);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-editorial);
+}
+
+input, select, textarea {
+  transition: border-color 180ms var(--ease-editorial), background-color 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial);
 }
 
 h1, h2, h3, h4, .font-display {
@@ -62,7 +82,13 @@ h1, h2, h3, h4, .font-display {
 :focus-visible {
   outline: 2px solid var(--color-sage);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 8px;
+}
+
+:where(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--color-sage);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sage) 18%, transparent);
 }
 
 ::selection {
@@ -77,6 +103,22 @@ h1, h2, h3, h4, .font-display {
 .rule {
   height: 1px;
   background: var(--color-hairline);
+}
+
+.surface-card {
+  border: 1px solid var(--color-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  transition: color 180ms var(--ease-editorial), transform 180ms var(--ease-editorial);
+}
+
+.text-link:hover {
+  color: var(--color-sage-deep);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -17,7 +17,7 @@ export default function FacilitiesPage() {
         title="Every facility a real emergency needs."
         body="From 24×7 emergency response to on-site diagnostics — built to be ready, not just present."
       />
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-24">
+      <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 lg:py-28">
         <FacilitiesGrid />
       </section>
       <CTASection />

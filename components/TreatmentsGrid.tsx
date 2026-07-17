@@ -8,14 +8,14 @@ import { Treatment } from "@/lib/data/treatments";
 export function TreatmentCard({ t, index = 0 }: { t: Treatment; index?: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.55, delay: (index % 6) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.3, delay: (index % 6) * 0.04, ease: [0.22, 1, 0.36, 1] }}
     >
       <Link
         href={`/treatments/${t.slug}`}
-        className="group flex h-full flex-col justify-between rounded-2xl border border-hairline bg-card p-7 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-bark-deep/8"
+        className="surface-card group flex h-full flex-col justify-between rounded-2xl bg-card p-7 transition-[box-shadow,transform,border-color] hover:-translate-y-1 hover:border-clay-soft/45 hover:shadow-[var(--shadow-card-hover)] md:p-8"
       >
         <div>
           <p className="font-ui text-[11px] uppercase tracking-[0.16em] text-sage-deep">
@@ -42,7 +42,7 @@ export function TreatmentCard({ t, index = 0 }: { t: Treatment; index?: number }
 
 export default function TreatmentsGrid({ items }: { items: Treatment[] }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
       {items.map((t, i) => (
         <TreatmentCard key={t.slug} t={t} index={i} />
       ))}

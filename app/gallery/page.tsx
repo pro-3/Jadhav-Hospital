@@ -17,7 +17,7 @@ export default function GalleryPage() {
         title="Clean wards. Calm corridors."
         body="A hospital should feel like a place of care, not just treatment."
       />
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-24">
+      <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 lg:py-28">
         <Gallery />
       </section>
       <CTASection />
