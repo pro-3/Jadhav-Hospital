@@ -12,8 +12,8 @@ export type ChatResponse = {
   showMapButton: boolean;
 };
 
-export const MAX_MESSAGE_LENGTH = 1_500;
-export const MAX_HISTORY_MESSAGES = 20;
+export const MAX_MESSAGE_LENGTH = 1_000;
+export const MAX_HISTORY_MESSAGES = 6;
 
 const appointmentPattern = /\b(appointment|book(?:ing)?|consult(?:ation)?|meet (?:a |the )?doctor|fever|when can i visit)\b/i;
 const callPattern = /\b(emergency|call (?:the )?hospital|phone number|ambulance|urgent)\b/i;

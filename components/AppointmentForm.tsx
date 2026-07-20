@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { treatments } from "@/lib/data/treatments";
+import { hospital } from "@/lib/data/site";
 
 const fieldClass =
   "w-full rounded-xl border border-hairline bg-linen px-4 py-3.5 font-body text-[15px] text-ink placeholder:text-ink/40 focus:border-sage focus:bg-card";
@@ -36,9 +37,7 @@ export default function AppointmentForm() {
 
   Please confirm my appointment. Thank you.`;
 
-    const whatsappNumber = "919421556715"; // Replace with hospital WhatsApp number
-
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    const url = `https://wa.me/${hospital.whatsappNumber}?text=${encodeURIComponent(
       message
     )}`;
 

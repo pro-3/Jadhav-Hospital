@@ -5,12 +5,12 @@ import {
   MAX_HISTORY_MESSAGES,
   MAX_MESSAGE_LENGTH,
   type ChatMessage,
-  type ChatResponse,
 } from "@/lib/ai/chat";
 import { hospitalAssistantInstructions } from "@/lib/ai/hospitalKnowledge";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+const CHAT_MODEL = "gemini-3.1-flash-lite";
 
 type ChatRequest = { message?: unknown; history?: unknown };
 
@@ -54,23 +54,38 @@ export async function POST(request: Request) {
       apiKey: process.env.GEMINI_API_KEY!,
     });
 
-    const models = await ai.models.list();
-
-    console.log(models);
     const history = parseHistory(payload.history);
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+    const stream = await ai.models.generateContentStream({
+      model: CHAT_MODEL,
       contents: [
         ...history.map(({ role, text }) => ({ role, parts: [{ text }] })),
         { role: "user", parts: [{ text: message }] },
       ],
-      config: { systemInstruction: hospitalAssistantInstructions, temperature: 0.2, maxOutputTokens: 600 },
+      config: { systemInstruction: hospitalAssistantInstructions, temperature: 0.2, maxOutputTokens: 350 },
     });
-    const reply = response.text?.trim();
-    if (!reply) throw new Error("Gemini returned an empty response.");
-
-    const result: ChatResponse = { reply, ...getActionFlags(message) };
-    return NextResponse.json(result);
+    const encoder = new TextEncoder();
+    const responseStream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        try {
+          for await (const chunk of stream) {
+            if (chunk.text) controller.enqueue(encoder.encode(chunk.text));
+          }
+          controller.close();
+        } catch (error) {
+          controller.error(error);
+        }
+      },
+    });
+    const actions = getActionFlags(message);
+    return new Response(responseStream, {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Show-Appointment": actions.showAppointmentButton ? "1" : "0",
+        "X-Show-Call": actions.showCallButton ? "1" : "0",
+        "X-Show-Map": actions.showMapButton ? "1" : "0",
+      },
+    });
   } catch (error) {
     console.error("Hospital assistant request failed:", error);
     return NextResponse.json({ error: "I'm unable to connect at the moment. Please call the hospital or try again shortly." }, { status: 502 });

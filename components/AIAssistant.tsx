@@ -69,8 +69,8 @@ function MarkdownText({ text }: { text: string }) {
   );
 }
 
-export default function AIAssistant() {
-  const [open, setOpen] = useState(false);
+export default function AIAssistant({ initialOpen = false }: { initialOpen?: boolean }) {
+  const [open, setOpen] = useState(initialOpen);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<DisplayMessage[]>([initialMessage]);
   const [isLoading, setIsLoading] = useState(false);
@@ -89,13 +89,16 @@ export default function AIAssistant() {
       id: crypto.randomUUID(), role: "user", reply: text, timestamp: new Date(),
       showAppointmentButton: false, showCallButton: false, showMapButton: false,
     };
-    const previousMessages = messages.filter((message) => !message.initial).slice(-20);
+    const previousMessages = messages.filter((message) => !message.initial).slice(-6);
     setMessages((current) => [...current, userMessage]);
     setInput("");
     setError(null);
     setIsLoading(true);
 
+    let timeout: number | undefined;
     try {
+      const controller = new AbortController();
+      timeout = window.setTimeout(() => controller.abort(), 30_000);
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -103,13 +106,37 @@ export default function AIAssistant() {
           message: text,
           history: previousMessages.map((message) => ({ role: message.role === "assistant" ? "model" : "user", text: message.reply })),
         }),
+        signal: controller.signal,
       });
-      const body: ChatResponse | { error?: string } = await response.json();
-      if (!response.ok || !("reply" in body)) throw new Error("error" in body ? body.error : "Unable to send your message.");
-      setMessages((current) => [...current, { ...body, id: crypto.randomUUID(), role: "assistant", timestamp: new Date() }]);
+      window.clearTimeout(timeout);
+      if (!response.ok || !response.body) {
+        const body: { error?: string } = await response.json().catch(() => ({}));
+        throw new Error(body.error ?? "Unable to send your message.");
+      }
+
+      const assistantId = crypto.randomUUID();
+      const actionFlags = {
+        showAppointmentButton: response.headers.get("x-show-appointment") === "1",
+        showCallButton: response.headers.get("x-show-call") === "1",
+        showMapButton: response.headers.get("x-show-map") === "1",
+      };
+      setMessages((current) => [...current, { id: assistantId, role: "assistant", timestamp: new Date(), reply: "", ...actionFlags }]);
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let reply = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        reply += decoder.decode(value, { stream: true });
+        setMessages((current) => current.map((item) => item.id === assistantId ? { ...item, reply } : item));
+      }
+      reply += decoder.decode();
+      if (!reply.trim()) throw new Error("The assistant returned an empty response.");
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "I'm unable to connect at the moment. Please call the hospital or try again shortly.");
+      setError(requestError instanceof DOMException && requestError.name === "AbortError" ? "The assistant took too long. Please try again." : requestError instanceof Error ? requestError.message : "I'm unable to connect at the moment. Please call the hospital or try again shortly.");
     } finally {
+      if (timeout) window.clearTimeout(timeout);
       setIsLoading(false);
     }
   }
@@ -135,12 +162,12 @@ export default function AIAssistant() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }} aria-label="Jadhav Hospital virtual assistant"
             className="absolute bottom-16 right-0 flex h-[min(72vh,580px)] w-[min(92vw,390px)] flex-col overflow-hidden rounded-[22px] border border-hairline bg-card shadow-[var(--shadow-float)]"
           >
-            <header className="flex items-start justify-between bg-bark px-5 py-4 text-linen">
+            <header className="shrink-0 flex items-start justify-between bg-bark px-5 py-4 text-linen">
               <div className="flex items-center gap-2.5"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-sage/90"><Sparkles size={16} /></span><div><p className="font-ui text-[13px] font-medium">Care Assistant</p><p className="font-ui text-[11px] text-linen/60">Jadhav Hospital</p></div></div>
               <button type="button" aria-label="Close assistant" onClick={() => setOpen(false)} className="rounded-md p-1 text-linen/70 hover:bg-linen/10 hover:text-linen"><X size={18} /></button>
             </header>
 
-            <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-linen/45 px-4 py-4">
+            <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain touch-pan-y bg-linen/45 px-4 py-4">
               {messages.map((message) => (
                 <div key={message.id} className={message.role === "user" ? "ml-8" : "mr-5"}>
                   <div className={message.role === "user" ? "rounded-2xl rounded-br-md bg-bark px-3.5 py-3 font-body text-[13px] leading-relaxed text-linen" : "rounded-2xl rounded-bl-md border border-hairline bg-card px-3.5 py-3 font-body text-[13px] leading-relaxed text-ink/85"}>
@@ -160,7 +187,7 @@ export default function AIAssistant() {
               {error && <div className="mr-5 rounded-2xl border border-red-200 bg-red-50 px-3.5 py-3 font-body text-[13px] leading-relaxed text-red-800"><p>{error}</p><button type="button" onClick={() => void sendMessage(messages.at(-1)?.role === "user" ? messages.at(-1)?.reply ?? "" : "")} className="mt-2 font-ui text-[11px] font-medium underline underline-offset-2">Retry</button></div>}
             </div>
 
-            <div className="border-t border-hairline bg-card px-3 py-3">
+            <div className="shrink-0 border-t border-hairline bg-card px-3 py-3">
               <div className="mb-2 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
                 {quickActions.map((action) => <button key={action} type="button" onClick={() => void sendMessage(action)} disabled={isLoading} className="shrink-0 rounded-full border border-hairline bg-linen px-2.5 py-1.5 font-ui text-[10px] font-medium text-bark hover:border-sage hover:bg-sand disabled:opacity-50">{action}</button>)}
               </div>
@@ -172,7 +199,7 @@ export default function AIAssistant() {
           </motion.section>
         )}
       </AnimatePresence>
-      <motion.button aria-label={open ? "Close care assistant" : "Open care assistant"} onClick={() => setOpen((value) => !value)} whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} className="flex h-14 w-14 items-center justify-center rounded-full bg-sage text-linen shadow-lg shadow-bark/20 hover:bg-sage-deep">{open ? <X size={20} /> : <Sparkles size={20} />}</motion.button>
+      {!open && <motion.button aria-label="Open care assistant" onClick={() => setOpen(true)} whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} className="flex h-14 w-14 items-center justify-center rounded-full bg-sage text-linen shadow-lg shadow-bark/20 hover:bg-sage-deep"><Sparkles size={20} /></motion.button>}
     </div>
   );
 }

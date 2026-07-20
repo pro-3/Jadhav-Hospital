@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter, Manrope } from "next/font/google";
-import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
 import StickyAppointmentBar from "@/components/StickyAppointmentBar";
-import AIAssistant from "@/components/AIAssistant";
+import AssistantLauncher from "@/components/AssistantLauncher";
 import { hospital } from "@/lib/data/site";
 
 const playfair = Playfair_Display({
@@ -97,14 +95,11 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col bg-linen text-ink antialiased">
-        <MotionConfig reducedMotion="user">
-          <SmoothScroll />
-          <Navbar />
-          <main className="flex-1 pb-20 lg:pb-0">{children}</main>
-          <Footer />
-          <StickyAppointmentBar />
-          <AIAssistant />
-        </MotionConfig>
+        <Navbar />
+        <main className="flex-1 pb-20 lg:pb-0">{children}</main>
+        <Footer />
+        <StickyAppointmentBar />
+        <AssistantLauncher />
       </body>
     </html>
   );
