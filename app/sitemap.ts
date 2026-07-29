@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/doctor",
+    "/ayurveda",
     "/facilities",
     "/treatments",
     "/gallery",

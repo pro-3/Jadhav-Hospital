@@ -23,7 +23,7 @@
 
   --font-display: var(--font-playfair);
   --font-body: var(--font-inter);
-  --font-ui: var(--font-manrope);
+  --font-ui: var(--font-inter);
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -77,6 +77,10 @@ h1, h2, h3, h4, .font-display {
 
 .font-ui {
   font-family: var(--font-ui), var(--font-body), sans-serif;
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari), serif;
 }
 
 :focus-visible {

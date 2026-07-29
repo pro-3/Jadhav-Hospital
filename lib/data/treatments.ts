@@ -15,6 +15,22 @@ export type Treatment = {
   faqs: { q: string; a: string }[];
 };
 
+export const treatmentVisuals: Record<string, { marathiName: string; image: string }> = {
+  diabetes: { marathiName: "मधुमेह", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=75&w=900" },
+  hypertension: { marathiName: "उच्च रक्तदाब", image: "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&q=75&w=900" },
+  thyroid: { marathiName: "थायरॉईड विकार", image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&q=75&w=900" },
+  "kidney-disorders": { marathiName: "मूत्रपिंड विकार", image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&q=75&w=900" },
+  "liver-disease": { marathiName: "यकृत विकार", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=75&w=900" },
+  "joint-disorders": { marathiName: "सांधेदुखी व सांध्यांचे विकार", image: "https://images.unsplash.com/photo-1576671414121-aa2d3b15e8e1?auto=format&fit=crop&q=75&w=900" },
+  "digestive-disorders": { marathiName: "पचनाचे विकार", image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&q=75&w=900" },
+  "skin-disorders": { marathiName: "त्वचा विकार", image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&q=75&w=900" },
+  "respiratory-diseases": { marathiName: "श्वसन विकार", image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=75&w=900" },
+  "ent-disorders": { marathiName: "कान, नाक व घसा विकार", image: "https://images.unsplash.com/photo-1584516150909-c43483ee7932?auto=format&fit=crop&q=75&w=900" },
+  "piles-treatment": { marathiName: "मूळव्याध", image: "https://images.unsplash.com/photo-1583912086296-be5d5d0c8f0d?auto=format&fit=crop&q=75&w=900" },
+  "hair-disorders": { marathiName: "केसांचे विकार", image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=75&w=900" },
+  "womens-health": { marathiName: "महिला आरोग्य", image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=75&w=900" },
+};
+
 export const treatments: Treatment[] = [
   {
     slug: "diabetes",

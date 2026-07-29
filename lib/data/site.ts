@@ -18,11 +18,11 @@ export const hospital = {
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/doctor", label: "Dr. Sachin Jadhav" },
+  { href: "/ayurveda", label: "Ayurveda" },
   { href: "/facilities", label: "Facilities" },
   { href: "/treatments", label: "Treatments" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
+
 ];
 
 export const stats = [
@@ -53,7 +53,7 @@ export const whyChooseUs = [
 
 export const doctor = {
   name: "Dr. Sachin Jadhav",
-  credentials: "M.B.B.S., M.D. (Medicine)",
+  credentials: "M.D. (Ayurveda)",
   role: "Founder & Chief Physician, Jadhav Multispeciality Hospital",
   bio: [
     "Dr. Sachin Jadhav founded Jadhav Multispeciality Hospital with a simple premise: Karanja Lad deserves the same standard of attentive, ethical medicine found in India's best city hospitals — without the distance, the wait, or the intimidation.",
