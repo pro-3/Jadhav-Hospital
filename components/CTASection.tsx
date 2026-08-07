@@ -14,7 +14,7 @@ export default function CTASection() {
         </Reveal>
         <Reveal delay={0.08}>
           <h2 className="text-balance mt-4 text-[34px] leading-[1.12] text-linen md:text-[46px]">
-            Care that remembers your name — book your visit today.
+            तुमच्या आरोग्याची काळजी समजून घेणारी सेवा—आजच भेट निश्चित करा.
           </h2>
         </Reveal>
         <Reveal delay={0.16}>

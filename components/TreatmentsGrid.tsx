@@ -3,6 +3,22 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Treatment, treatmentVisuals } from "@/lib/data/treatments";
 
+const marathiSummaries: Record<string, string> = {
+  diabetes: "रक्तातील साखर नियंत्रणात ठेवण्यासाठी तपासणी, औषधे, आहार आणि नियमित मार्गदर्शन.",
+  hypertension: "रक्तदाब नियंत्रणात ठेवून हृदय, मेंदू आणि मूत्रपिंडांचे आरोग्य जपण्यासाठी नियमित काळजी.",
+  thyroid: "थायरॉईडच्या बदलांची योग्य तपासणी आणि आवश्यक ते उपचार व फॉलो-अप.",
+  "kidney-disorders": "मूत्रपिंडांच्या तक्रारींसाठी वेळेवर तपासणी, मार्गदर्शन आणि सातत्यपूर्ण काळजी.",
+  "liver-disease": "यकृताच्या आरोग्यासाठी तपासणी, उपचार आणि जीवनशैलीविषयक मार्गदर्शन.",
+  "joint-disorders": "सांधेदुखी, कडकपणा आणि हालचालीतील त्रासासाठी वैयक्तिक मार्गदर्शन.",
+  "digestive-disorders": "पचनाच्या तक्रारी समजून घेऊन योग्य तपासणी व उपचारांची दिशा.",
+  "skin-disorders": "त्वचेच्या वारंवार होणाऱ्या तक्रारींसाठी वैद्यकीय सल्ला आणि काळजी.",
+  "respiratory-diseases": "श्वास घेण्यातील त्रास आणि श्वसनविषयक तक्रारींसाठी मार्गदर्शन.",
+  "ent-disorders": "कान, नाक आणि घशाच्या तक्रारींसाठी योग्य तपासणी व उपचार.",
+  "piles-treatment": "मूळव्याध व संबंधित तक्रारींसाठी सल्ला, तपासणी आणि पुढील काळजी.",
+  "hair-disorders": "केस गळणे व टाळूच्या तक्रारींसाठी कारणांनुसार मार्गदर्शन.",
+  "womens-health": "महिलांच्या आरोग्यविषयक तक्रारींसाठी संवेदनशील आणि गोपनीय सल्ला.",
+};
+
 export function TreatmentCard({ t }: { t: Treatment }) {
   return (
     <div>
@@ -22,10 +38,10 @@ export function TreatmentCard({ t }: { t: Treatment }) {
             <span className="font-devanagari mt-1 block text-[17px] font-normal text-clay">({treatmentVisuals[t.slug].marathiName})</span>
           </h3>
           <p className="mt-2.5 font-body text-[14px] leading-relaxed text-ink/60">
-            {t.summary}
+            {marathiSummaries[t.slug] ?? t.summary}
           </p>
           <div className="mt-6 flex items-center gap-2 font-ui text-[13px] font-medium text-bark">
-            Learn more
+            Learn More
             <ArrowUpRight
               size={15}
               className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

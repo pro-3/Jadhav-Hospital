@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Get In Touch"
         title="Let's take care of it."
-        body="Book an appointment below, or call our emergency line any time — day or night."
+        body="खालील फॉर्ममधून भेट निश्चित करा किंवा दिवस-रात्र कधीही आपत्कालीन क्रमांकावर संपर्क करा."
       />
 
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 lg:py-28">
@@ -25,7 +25,7 @@ export default function ContactPage() {
           <div>
             <Reveal>
               <h2 className="font-display text-[26px] text-bark-deep">
-                Reach us directly
+                थेट संपर्क करा
               </h2>
             </Reveal>
             <div className="mt-8 space-y-6">
@@ -95,10 +95,10 @@ export default function ContactPage() {
           <Reveal delay={0.1}>
             <div className="rounded-[20px] border border-hairline bg-sand p-7 md:p-10">
               <h2 className="font-display text-[26px] text-bark-deep">
-                Book an appointment
+                Book Appointment
               </h2>
               <p className="mt-2 font-body text-[14px] text-ink/60">
-                Fill this in and our front desk will confirm your slot by phone.
+                फॉर्म भरल्यानंतर आमचा फ्रंट डेस्क फोनवरून तुमची वेळ निश्चित करेल.
               </p>
               <div className="mt-8">
                 <AppointmentForm />

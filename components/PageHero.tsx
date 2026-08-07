@@ -3,10 +3,12 @@ import Reveal from "./Reveal";
 export default function PageHero({
   eyebrow,
   title,
+  subtitle,
   body,
 }: {
   eyebrow: string;
   title: string;
+  subtitle?: string;
   body?: string;
 }) {
   return (
@@ -22,6 +24,7 @@ export default function PageHero({
             {title}
           </h1>
         </Reveal>
+        {subtitle && <Reveal delay={0.12}><p className="font-devanagari mt-2 text-[22px] text-sand md:text-[26px]">({subtitle})</p></Reveal>}
         {body && (
           <Reveal delay={0.16}>
             <p className="mx-auto mt-6 max-w-xl font-body text-[16px] leading-relaxed text-linen/65">

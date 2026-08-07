@@ -15,7 +15,7 @@ export default function FacilitiesPage() {
       <PageHero
         eyebrow="Inside the Hospital"
         title="Every facility a real emergency needs."
-        body="From 24×7 emergency response to on-site diagnostics — built to be ready, not just present."
+        body="२४×७ आपत्कालीन सेवांपासून आवश्यक निदान सुविधांपर्यंत, रुग्णांच्या गरजेसाठी सज्ज असलेली व्यवस्था."
       />
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 lg:py-28">
         <FacilitiesGrid />

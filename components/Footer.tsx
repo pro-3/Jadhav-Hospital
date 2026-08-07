@@ -14,8 +14,7 @@ export default function Footer() {
               Multispeciality Hospital
             </p>
             <p className="mt-5 max-w-xs font-body text-[15px] leading-relaxed text-linen/70">
-              {hospital.tagline} — a family hospital in {hospital.location},
-              founded and led by {hospital.founder}.
+              करंजा लाड परिसरातील कुटुंबांसाठी आधुनिक सुविधा आणि आपुलकीची वैद्यकीय काळजी. {hospital.founder} यांच्या मार्गदर्शनाखाली सेवा.
             </p>
           </div>
 

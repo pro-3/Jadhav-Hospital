@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check, Stethoscope } from "lucide-react";
+import CTASection from "@/components/CTASection";
+import FAQ from "@/components/FAQ";
+
+export const metadata: Metadata = {
+  title: "Pain Management | Joint, Back & Knee Pain Care",
+  description: "Pain management consultation for joint pain, back pain, knee pain and more at Jadhav Multispeciality Hospital, Karanja Lad.",
+};
+
+const conditions = [
+  { title: "Joint Pain", marathi: "सांधेदुखी", text: "सांध्यांमध्ये वेदना, सूज किंवा हालचालीत कडकपणा जाणवत असेल तर कारण समजून घेणे महत्त्वाचे आहे.", image: "https://images.unsplash.com/photo-1576671414121-aa2d3b15e8e1?auto=format&fit=crop&q=75&w=900" },
+  { title: "Back Pain", marathi: "पाठदुखी", text: "दीर्घ वेळ बसणे, वजन उचलणे किंवा चुकीची हालचाल यामुळे पाठदुखी वाढू शकते.", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=75&w=900" },
+  { title: "Neck Pain", marathi: "मानदुखी", text: "मान कडक होणे, खांद्यापर्यंत वेदना जाणे किंवा वारंवार त्रास होणे यासाठी सल्ला घ्या.", image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=75&w=900" },
+  { title: "Sciatica", marathi: "सायटिका", text: "कंबरपासून पायापर्यंत जाणारी वेदना किंवा मुंग्या येत असल्यास वेळेवर तपासणी गरजेची आहे.", image: "https://images.unsplash.com/photo-1576671414121-aa2d3b15e8e1?auto=format&fit=crop&q=75&w=900" },
+  { title: "Knee Pain", marathi: "गुडघेदुखी", text: "चालताना, पायऱ्या चढताना किंवा बसून उठताना वेदना होत असल्यास कारण तपासणे उपयुक्त ठरते.", image: "https://images.unsplash.com/photo-1550831107-1553da8c8464?auto=format&fit=crop&q=75&w=900" },
+  { title: "Muscle Pain", marathi: "स्नायूदुखी", text: "ताण, थकवा किंवा दुखापतीनंतर होणाऱ्या स्नायूंच्या वेदनांसाठी योग्य विश्रांती आणि मार्गदर्शन आवश्यक आहे.", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=75&w=900" },
+  { title: "Arthritis", marathi: "संधिवात", text: "सांधे दुखणे, सूज येणे आणि सकाळी कडकपणा जाणवणे याकडे दुर्लक्ष करू नका.", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=75&w=900" },
+];
+
+const faqs = [
+  { q: "वेदना किती दिवस असतील तर डॉक्टरांना दाखवावे?", a: "काही दिवसांत वेदना कमी होत नसतील, वारंवार होत असतील किंवा हालचालीवर परिणाम होत असेल तर तपासणी करून घ्या." },
+  { q: "पंचकर्म सर्वांनाच करता येते का?", a: "नाही. पंचकर्माची गरज आणि योग्य वेळ ही वैयक्तिक आरोग्यस्थिती पाहून डॉक्टरांच्या सल्ल्यानेच ठरते." },
+  { q: "अचानक तीव्र वेदना, सुन्नपणा किंवा दुखापत असल्यास काय करावे?", a: "अशा वेळी घरगुती उपचारांवर अवलंबून न राहता त्वरित वैद्यकीय मदत घ्या." },
+];
+
+export default function PainManagementPage() {
+  return <>
+    <section className="bg-[#53613C] pt-32 text-[#F3F0DF] md:pt-40"><div className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 md:px-8 lg:grid-cols-[1fr_.9fr] lg:items-center lg:pb-28"><div><p className="font-ui text-[12px] uppercase tracking-[.22em] text-[#DDE4C2]">Pain Management</p><h1 className="mt-5 max-w-xl text-[44px] leading-[1.04] md:text-[64px]">Pain Management</h1><p className="font-devanagari mt-3 text-[24px] leading-relaxed text-[#F3F0DF] md:text-[30px]">वेदनामुक्त जीवनासाठी आयुर्वेदिक उपचार</p><p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#F3F0DF]/78">सांधे, पाठ, मान किंवा गुडघ्यांच्या वेदनांमुळे दैनंदिन कामे थांबू नयेत. तुमच्या तक्रारी, तपासण्या आणि जीवनशैली समजून घेऊन पुढील काळजीची दिशा दिली जाते.</p><div className="mt-9 flex flex-wrap gap-3"><Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#F3F0DF] px-6 py-3.5 font-ui text-[14px] font-medium text-[#3B342E] hover:bg-white">Book Appointment <ArrowRight size={16}/></Link><a href="#conditions" className="rounded-full border border-[#F3F0DF]/35 px-6 py-3.5 font-ui text-[14px] font-medium text-[#F3F0DF] hover:bg-[#F3F0DF]/10">Explore Treatments</a></div></div><div className="relative aspect-[4/5] overflow-hidden rounded-[24px] shadow-2xl shadow-black/20 lg:aspect-[5/6]"><Image src="https://images.unsplash.com/photo-1576671414121-aa2d3b15e8e1?auto=format&fit=crop&q=80&w=1200" alt="Pain management consultation" fill priority sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover"/></div></div></section>
+
+    <section id="conditions" className="bg-sand"><div className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-28"><p className="font-ui text-[12px] uppercase tracking-[.2em] text-sage-deep">Common Pain Conditions</p><h2 className="mt-3 max-w-2xl text-[36px] leading-tight text-bark-deep md:text-[48px]">Care starts with understanding what is limiting you.</h2><p className="mt-5 max-w-2xl leading-relaxed text-ink/70">प्रत्येक वेदनेचे कारण वेगळे असू शकते. योग्य तपासणी झाल्यावरच वैयक्तिक काळजीचा मार्ग ठरवता येतो.</p><div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{conditions.map((condition) => <article key={condition.title} className="group overflow-hidden rounded-[20px] border border-hairline bg-card shadow-[var(--shadow-card)]"><div className="relative aspect-[16/10] overflow-hidden"><Image src={condition.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"/></div><div className="p-7"><h3 className="text-[22px] text-bark-deep">{condition.title}</h3><p className="font-devanagari mt-1 text-[17px] text-clay">({condition.marathi})</p><p className="mt-3 text-[14px] leading-relaxed text-ink/65">{condition.text}</p><Link href="/contact" className="mt-5 inline-flex items-center gap-2 font-ui text-[13px] font-medium text-bark hover:text-sage-deep">Learn More <ArrowRight size={15}/></Link></div></article>)}</div></div></section>
+
+    <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-28"><div className="grid gap-8 lg:grid-cols-2"><div><p className="font-ui text-[12px] uppercase tracking-[.2em] text-sage-deep">Available support</p><h2 className="mt-3 text-[36px] leading-tight text-bark-deep md:text-[48px]">Thoughtful care, without assumptions.</h2><p className="mt-5 max-w-xl leading-relaxed text-ink/70">उपचाराचा पर्याय तुमच्या आरोग्यस्थितीनुसार ठरतो. आवश्यक असल्यास आधुनिक निदान सुविधा, फिजिओथेरपी आणि डॉक्टरांच्या सल्ल्यानुसार पंचकर्मविषयक मार्गदर्शन उपलब्ध आहे.</p></div><div className="grid gap-4"><div className="rounded-[20px] bg-[#DDE4C2] p-7"><Stethoscope className="text-[#53613C]"/><h3 className="mt-4 text-[24px] text-bark-deep">Physiotherapy</h3><p className="mt-2 leading-relaxed text-ink/70">हालचाल, व्यायाम आणि पुनर्वसनासाठी फिजिओथेरपीचे मार्गदर्शन.</p></div><div className="rounded-[20px] bg-sand p-7"><Check className="text-sage-deep"/><h3 className="mt-4 text-[24px] text-bark-deep">Panchakarma Consultation</h3><p className="mt-2 leading-relaxed text-ink/70">पंचकर्माची गरज व योग्यता ही डॉक्टरांच्या प्रत्यक्ष सल्ल्यानंतरच ठरवली जाते.</p></div></div></div></section>
+
+    <section className="bg-[#453529] text-linen"><div className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-28"><p className="font-ui text-[12px] uppercase tracking-[.2em] text-[#DDE4C2]">Your Patient Journey</p><h2 className="mt-3 text-[36px] leading-tight md:text-[48px]">A clear path forward.</h2><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{["Consultation|तुमच्या तक्रारी, आरोग्याचा इतिहास आणि दैनंदिन दिनचर्या समजून घेणे.", "Diagnosis|गरजेनुसार तपासणी आणि वेदनेचे संभाव्य कारण समजून घेणे.", "Treatment Plan|तुमच्यासाठी योग्य उपचार, काळजी आणि पुढील भेटीची दिशा.", "Therapy|आवश्यकतेनुसार फिजिओथेरपी किंवा डॉक्टरांनी सुचवलेली सेवा.", "Lifestyle Guidance|कामाची पद्धत, हालचाल, आहार व विश्रांतीबद्दल सोपे मार्गदर्शन.", "Follow-up|प्रगती तपासून पुढील काळजीमध्ये आवश्यक बदल."].map((item, index) => { const [title, body] = item.split("|"); return <div key={title} className="border-t border-linen/20 pt-5"><p className="font-ui text-[12px] tracking-[.14em] text-[#DDE4C2]">0{index + 1}</p><h3 className="mt-2 text-[24px]">{title}</h3><p className="mt-2 leading-relaxed text-linen/70">{body}</p></div>})}</div></div></section>
+
+    <section className="mx-auto max-w-4xl px-5 py-20 md:px-8 lg:py-28"><p className="text-center font-ui text-[12px] uppercase tracking-[.2em] text-sage-deep">Frequently Asked Questions</p><h2 className="mt-3 text-center text-[36px] leading-tight text-bark-deep md:text-[48px]">Before you visit.</h2><div className="mt-10"><FAQ items={faqs}/></div></section>
+    <CTASection />
+  </>;
+}

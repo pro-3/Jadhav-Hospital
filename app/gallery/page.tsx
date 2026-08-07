@@ -15,7 +15,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="A Look Inside"
         title="Clean wards. Calm corridors."
-        body="A hospital should feel like a place of care, not just treatment."
+        body="रुग्णालय म्हणजे केवळ उपचाराची जागा नाही; ती विश्वास आणि काळजीची जागा असावी."
       />
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 lg:py-28">
         <Gallery />

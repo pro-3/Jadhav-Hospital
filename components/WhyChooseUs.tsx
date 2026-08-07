@@ -11,6 +11,7 @@ export default function WhyChooseUs() {
       <SectionHeading
         eyebrow="Why Families Choose Us"
         title="Medicine that treats you like a neighbour, not a number."
+        body="आपल्या कुटुंबाच्या आरोग्यासाठी समजूतदार, जवळची आणि विश्वासार्ह सेवा."
       />
 
       <div className="mt-14 grid gap-px overflow-hidden rounded-[20px] border border-hairline bg-hairline sm:grid-cols-2">

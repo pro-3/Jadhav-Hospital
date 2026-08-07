@@ -85,7 +85,7 @@ export default function RootLayout({
 
   return (
     <html
-      lang="en"
+      lang="mr"
       className={`${playfair.variable} ${inter.variable} ${devanagari.variable}`}
     >
       <head>

@@ -7,8 +7,8 @@ export const hospital = {
   founder: "Dr. Sachin Jadhav",
   location: "Karanja Lad, Maharashtra, India",
   addressLine: "Jadhav Multispeciality Hospital, Main Road, Karanja Lad, Washim District, Maharashtra 444105",
-  phone: "+91 90000 00000",
-  emergencyPhone: "+91 90000 00001",
+  phone: "+91 9421556715",
+  emergencyPhone: "+91 9421556715",
   whatsappNumber: "919421556715",
   email: "care@jadhavhospital.in",
   hours: "OPD: 9:00 AM – 9:00 PM · Emergency: Open 24 hours",
@@ -19,6 +19,7 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/ayurveda", label: "Ayurveda" },
+  { href: "/pain-management", label: "Pain Management" },
   { href: "/facilities", label: "Facilities" },
   { href: "/treatments", label: "Treatments" },
   { href: "/gallery", label: "Gallery" },
@@ -26,8 +27,8 @@ export const navLinks = [
 ];
 
 export const stats = [
-  { value: 15, suffix: "+", label: "Years Serving Karanja" },
-  { value: 40000, suffix: "+", label: "Patients Cared For" },
+  { value: 8, suffix: "+", label: "Years of Experience" },
+  { value: 80000, suffix: "+", label: "Patients Treated" },
   { value: 24, suffix: "/7", label: "Emergency Availability" },
   { value: 12, suffix: "+", label: "Specialist Consultants" },
 ];

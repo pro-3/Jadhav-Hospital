@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import FAQ from "@/components/FAQ";
 import CTASection from "@/components/CTASection";
 import TreatmentsGrid from "@/components/TreatmentsGrid";
-import { treatments, getTreatmentBySlug } from "@/lib/data/treatments";
+import { treatments, getTreatmentBySlug, getMarathiTreatmentContent } from "@/lib/data/treatments";
 import { hospital } from "@/lib/data/site";
 
 export function generateStaticParams() {
@@ -66,6 +66,7 @@ export default async function TreatmentPage({
   if (!t) notFound();
 
   const related = treatments.filter((x) => x.slug !== t.slug).slice(0, 3);
+  const content = getMarathiTreatmentContent(t);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -90,7 +91,7 @@ export default async function TreatmentPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <PageHero eyebrow={t.category} title={t.name} body={t.summary} />
+      <PageHero eyebrow={t.category} title={t.name} subtitle={content.condition} body={`${content.condition} विषयी योग्य माहिती, तपासणी आणि वैयक्तिक काळजीसाठी मार्गदर्शन.`} />
 
       <nav aria-label="Breadcrumb" className="mx-auto max-w-4xl px-5 pt-8 md:px-8">
         <ol className="flex flex-wrap items-center gap-1.5 font-ui text-[12px] text-ink/50">
@@ -105,17 +106,17 @@ export default async function TreatmentPage({
       <section className="mx-auto max-w-4xl px-5 py-16 md:px-8 lg:py-20">
         <Reveal>
           <p className="font-body text-[17px] leading-relaxed text-ink/75">
-            {t.overview}
+            {content.overview}
           </p>
         </Reveal>
       </section>
 
       <section className="mx-auto max-w-4xl px-5 pb-8 md:px-8">
         <div className="grid gap-12 sm:grid-cols-2">
-          <ListBlock title="Common Symptoms" items={t.symptoms} />
-          <ListBlock title="Causes" items={t.causes} />
-          <ListBlock title="Risk Factors" items={t.riskFactors} />
-          <ListBlock title="How We Diagnose It" items={t.diagnosis} />
+          <ListBlock title="सामान्य लक्षणे" items={content.symptoms} />
+          <ListBlock title="संभाव्य कारणे" items={content.causes} />
+          <ListBlock title="धोका वाढवणारे घटक" items={content.risks} />
+          <ListBlock title="तपासणी कशी केली जाते" items={content.diagnosis} />
         </div>
       </section>
 
@@ -123,11 +124,12 @@ export default async function TreatmentPage({
         <div className="mx-auto max-w-4xl px-5 py-20 md:px-8 lg:py-24">
           <SectionHeading
             eyebrow={`At ${hospital.shortName}`}
-            title="Our treatment approach"
+            title="Our Treatment Approach"
+            body="तुमच्या तपासणीच्या निष्कर्षांनुसार पुढील काळजीची योजना ठरवली जाते."
           />
           <div className="mt-10">
             <ul className="space-y-3">
-              {t.approach.map((item) => (
+              {content.approach.map((item) => (
                 <Reveal key={item}>
                   <li className="surface-card flex items-start gap-3 rounded-2xl bg-card p-6 font-body text-[15px] leading-relaxed text-ink/75">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage" />
@@ -141,9 +143,9 @@ export default async function TreatmentPage({
       </section>
 
       <section className="mx-auto max-w-4xl px-5 py-20 md:px-8 lg:py-24">
-        <SectionHeading eyebrow="Living Well" title="Diet & lifestyle guidance" />
+        <SectionHeading eyebrow="Living Well" title="Diet & Lifestyle Guidance" body="आहार आणि दिनचर्येतील छोटे, सातत्यपूर्ण बदल उपचाराला मदत करू शकतात." />
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
-          {t.diet.map((item) => (
+          {content.diet.map((item) => (
             <Reveal key={item}>
               <div className="rounded-2xl border border-hairline bg-card p-6 font-body text-[14px] leading-relaxed text-ink/70">
                 {item}
@@ -154,9 +156,9 @@ export default async function TreatmentPage({
       </section>
 
       <section className="mx-auto max-w-4xl px-5 py-20 md:px-8 lg:py-24">
-        <SectionHeading eyebrow="Questions Patients Ask" title="Frequently asked" />
+        <SectionHeading eyebrow="Questions Patients Ask" title="Frequently Asked Questions" />
         <div className="mt-10">
-          <FAQ items={t.faqs} />
+          <FAQ items={content.faqs} />
         </div>
       </section>
 
@@ -165,19 +167,14 @@ export default async function TreatmentPage({
           <div className="flex gap-3 rounded-[20px] border border-hairline bg-sand p-6">
             <AlertTriangle size={20} className="mt-0.5 shrink-0 text-clay" />
             <p className="font-body text-[13px] leading-relaxed text-ink/60">
-              <strong className="text-ink/80">Medical disclaimer:</strong> This
-              page is for general information only and does not replace an
-              in-person medical consultation. Every treatment plan is
-              personalised after examination by {hospital.founder} or a
-              qualified specialist at {hospital.name}. Please do not
-              self-diagnose or self-medicate based on this content.
+              <strong className="text-ink/80">Medical Disclaimer:</strong> ही माहिती केवळ सामान्य मार्गदर्शनासाठी आहे; प्रत्यक्ष डॉक्टरांच्या तपासणीचा पर्याय नाही. {hospital.founder} किंवा {hospital.name} येथील तज्ज्ञांच्या तपासणीनंतरच उपचार ठरवले जातात. या माहितीवरून स्वतःचे निदान किंवा औषधोपचार करू नका.
             </p>
           </div>
         </Reveal>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-28 md:px-8 lg:pb-32">
-        <SectionHeading eyebrow="Related" title="Other conditions we manage" />
+        <SectionHeading eyebrow="Related" title="Other Conditions We Manage" body="इतर आरोग्यतक्रारींसाठी माहिती आणि मार्गदर्शन पहा." />
         <div className="mt-10">
           <TreatmentsGrid items={related} />
         </div>

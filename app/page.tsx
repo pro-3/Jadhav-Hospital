@@ -18,6 +18,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      
       <WhyChooseUs />
       <DoctorSection compact />
 
@@ -26,6 +27,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Inside the Hospital"
             title="Facilities built for real emergencies, not just brochures."
+            body="आपत्कालीन परिस्थितीपासून नियमित तपासणीपर्यंत, आवश्यक सुविधा एकाच ठिकाणी उपलब्ध आहेत."
           />
           <Reveal>
             <Link
@@ -48,6 +50,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Conditions We Treat"
               title="A dedicated care path for every condition we manage."
+              body="तक्रार समजून घेणे, योग्य तपासणी आणि पुढील काळजीची स्पष्ट दिशा—हे प्रत्येक उपचाराचे केंद्र आहे."
             />
             <Reveal>
               <Link

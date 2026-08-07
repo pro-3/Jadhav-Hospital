@@ -31,25 +31,18 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Our Story"
         title="Built for Karanja, by a doctor who never left."
-        body="Jadhav Multispeciality Hospital began with a single conviction — that quality healthcare shouldn't require a trip to the city."
+        body="दर्जेदार आरोग्यसेवेसाठी शहरात जाण्याची गरज पडू नये, या विचारातून जाधव मल्टिस्पेशालिटी हॉस्पिटलची सुरुवात झाली."
       />
 
       <section className="mx-auto max-w-4xl px-5 py-24 md:px-8 lg:py-28">
         <Reveal>
           <p className="font-body text-[18px] leading-relaxed text-ink/75">
-            {hospital.name} was founded on the belief that families in{" "}
-            {hospital.location} deserve care that is both clinically excellent
-            and personally attentive. What started as a focused internal
-            medicine practice has grown into a multispeciality hospital —
-            without losing the thing that made it trusted in the first
-            place: a doctor who knows his patients by name.
+            {hospital.name} ची स्थापना करंजा लाड आणि परिसरातील कुटुंबांना दर्जेदार व आपुलकीची वैद्यकीय सेवा मिळावी या उद्देशाने झाली. छोट्या सल्ला केंद्रापासून सुरू झालेला हा प्रवास आज बहुविशेषज्ञ रुग्णालयापर्यंत पोहोचला आहे; तरीही रुग्णाला ओळखून काळजी घेण्याचा विश्वास कायम आहे.
           </p>
         </Reveal>
         <Reveal delay={0.08}>
           <p className="mt-5 font-body text-[18px] leading-relaxed text-ink/75">
-            Today, we combine 24×7 emergency readiness, on-site diagnostics,
-            and a team that treats every visit — routine or urgent — with
-            the same level of care.
+            आज येथे २४×७ आपत्कालीन तयारी, आवश्यक निदान सुविधा आणि प्रत्येक भेटीकडे समान लक्ष देणारी टीम उपलब्ध आहे.
           </p>
         </Reveal>
       </section>
