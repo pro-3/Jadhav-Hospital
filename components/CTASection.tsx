@@ -9,7 +9,7 @@ export default function CTASection() {
       <div className="mx-auto max-w-4xl px-5 py-28 text-center md:px-8 md:py-36">
         <Reveal>
           <p className="font-ui text-[12px] uppercase tracking-[0.24em] text-clay-soft">
-            Your Health, Close to Home
+            तुमचे आरोग्य, तुमच्या जवळ
           </p>
         </Reveal>
         <Reveal delay={0.08}>
@@ -23,7 +23,7 @@ export default function CTASection() {
               href="/contact"
               className="group flex items-center gap-2 rounded-full bg-sage px-8 py-3.5 font-ui text-[14px] font-medium text-linen shadow-md shadow-black/15 hover:-translate-y-0.5 hover:bg-sage-deep hover:shadow-lg active:translate-y-0"
             >
-              Book Appointment
+                Book Appointment
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <a

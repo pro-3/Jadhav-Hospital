@@ -20,7 +20,7 @@ export default function Hero() {
             transition={{ duration: 0.28, ease }}
             className="font-ui text-[12px] uppercase tracking-[0.24em] text-clay-soft"
           >
-            {hospital.location} &middot; Est. Multispeciality Care
+            {hospital.location} &middot; Premium Multispeciality Care
           </motion.p>
 
           <motion.h1

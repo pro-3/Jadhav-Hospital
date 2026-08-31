@@ -6,7 +6,7 @@ import { doctor, hospital } from "@/lib/data/site";
 
 export const metadata: Metadata = {
   title: `${doctor.name} — Founder & Chief Physician`,
-  description: `Meet ${doctor.name}, ${doctor.credentials}, founder of ${hospital.name} in ${hospital.location}.`,
+  description: `${doctor.name}, ${doctor.credentials} — ${hospital.name} चे संस्थापक आणि मुख्य वैद्यक, ${hospital.location} येथे.`,
 };
 
 export default function DoctorPage() {
@@ -15,7 +15,7 @@ export default function DoctorPage() {
       <PageHero
         eyebrow="Founder & Chief Physician"
         title={doctor.name}
-        body={`${doctor.credentials} — dedicated to Karanja Lad since the hospital's founding.`}
+        body={`${doctor.credentials} — रुग्णालयाच्या स्थापनेपासून करंजा लाडमधील कुटुंबांच्या सेवेसाठी समर्पित.`}
       />
       <DoctorSection />
       <CTASection />

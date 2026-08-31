@@ -6,7 +6,7 @@ import { hospital } from "@/lib/data/site";
 
 export const metadata: Metadata = {
   title: "Facilities",
-  description: `Emergency care, diagnostics, and patient facilities available at ${hospital.name}.`,
+  description: `${hospital.name} येथे उपलब्ध आपत्कालीन सेवा, निदान सुविधा आणि रुग्णसुविधा.`,
 };
 
 export default function FacilitiesPage() {

@@ -6,7 +6,7 @@ import { hospital } from "@/lib/data/site";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: `A look inside ${hospital.name} — wards, corridors, and care in ${hospital.location}.`,
+  description: `${hospital.name} मधील वॉर्ड, कॉरिडॉर आणि काळजीची एक झलक — ${hospital.location}.`,
 };
 
 export default function GalleryPage() {

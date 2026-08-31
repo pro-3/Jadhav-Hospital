@@ -14,7 +14,7 @@ export default function Footer() {
               Multispeciality Hospital
             </p>
             <p className="mt-5 max-w-xs font-body text-[15px] leading-relaxed text-linen/70">
-              करंजा लाड परिसरातील कुटुंबांसाठी आधुनिक सुविधा आणि आपुलकीची वैद्यकीय काळजी. {hospital.founder} यांच्या मार्गदर्शनाखाली सेवा.
+              करंजा लाड परिसरातील कुटुंबांसाठी आधुनिक सुविधा, विश्वासार्ह वैद्यकीय सल्ला आणि आपुलकीची काळजी. {hospital.founder} यांच्या मार्गदर्शनाखाली सेवा.
             </p>
           </div>
 
@@ -91,7 +91,7 @@ export default function Footer() {
 
         <div className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-linen/10 pt-8 font-ui text-[12px] text-linen/50 md:flex-row">
           <p>
-            © {new Date().getFullYear()} {hospital.name}. All rights reserved.
+            © {new Date().getFullYear()} {hospital.name}. सर्व हक्क राखीव.
           </p>
           <p>Designed &amp; built by Skuffy Technologies</p>
         </div>

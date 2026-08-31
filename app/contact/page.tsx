@@ -8,7 +8,7 @@ import { hospital } from "@/lib/data/site";
 
 export const metadata: Metadata = {
   title: "Contact & Appointments",
-  description: `Book an appointment or reach ${hospital.name} in ${hospital.location}. Emergency line open 24×7.`,
+  description: `${hospital.location} येथील ${hospital.name} शी संपर्क साधा किंवा अपॉइंटमेंट बुक करा. आपत्कालीन क्रमांक २४×७ उपलब्ध.`,
 };
 
 export default function ContactPage() {

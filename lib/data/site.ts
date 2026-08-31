@@ -3,7 +3,7 @@ export const hospital = {
   shortName: "Jadhav Hospital",
   tagline: "Advanced Healthcare with Compassion",
   subheadline:
-    "Comprehensive healthcare for every family, with modern facilities and experienced medical care — in Karanja Lad.",
+    "करंजा लाड आणि परिसरातील कुटुंबांसाठी आधुनिक सुविधा, अनुभवी वैद्यकीय सल्ला आणि आपुलकीची काळजी एका छताखाली उपलब्ध.",
   founder: "Dr. Sachin Jadhav",
   location: "Karanja Lad, Maharashtra, India",
   addressLine: "Jadhav Multispeciality Hospital, Main Road, Karanja Lad, Washim District, Maharashtra 444105",
@@ -36,19 +36,19 @@ export const stats = [
 export const whyChooseUs = [
   {
     title: "Family Physician, Not a Ticket Number",
-    body: "Dr. Sachin Jadhav personally oversees every admission — you're treated by a doctor who knows your history, not a rotating roster.",
+    body: "डॉ. सचिन जाधव प्रत्येक रुग्णाची नोंद, इतिहास आणि पुढील काळजी स्वतः समजून घेतात. इथे तुम्हाला नावाने ओळखणारा डॉक्टर मिळतो, बदलणारा चेहरा नाही.",
   },
   {
     title: "24×7 Emergency, Genuinely Staffed",
-    body: "Round-the-clock emergency care with oxygen, monitoring, and a pharmacy on site — ready the moment Karanja needs it.",
+    body: "ऑक्सिजन, मॉनिटरिंग आणि २४ तास तयार कर्मचारी यांसह आपत्कालीन सेवा सतत कार्यरत आहे, त्यामुळे तातडीच्या वेळी विलंब होत नाही.",
   },
   {
     title: "Honest, Ethical Medicine",
-    body: "We explain the diagnosis, the options, and the cost — before we recommend a path. No unnecessary tests, no overstated claims.",
+    body: "निदान, उपलब्ध पर्याय आणि खर्च स्पष्टपणे समजावून सांगितला जातो. गरज नसलेली तपासणी नाही, आणि अतिशयोक्त दावे नाहीत.",
   },
   {
     title: "Care That Fits Your Family Budget",
-    body: "Mediclaim support and transparent billing, so a medical need never becomes a financial emergency.",
+    body: "मेडिक्लेम मदत आणि पारदर्शक बिलिंगमुळे उपचाराचा ताण कमी होतो आणि गरजेची आरोग्यसेवा आर्थिक अडथळा बनत नाही.",
   },
 ];
 
@@ -57,9 +57,9 @@ export const doctor = {
   credentials: "M.D. (Ayurveda)",
   role: "Founder & Chief Physician, Jadhav Multispeciality Hospital",
   bio: [
-    "Dr. Sachin Jadhav founded Jadhav Multispeciality Hospital with a simple premise: Karanja Lad deserves the same standard of attentive, ethical medicine found in India's best city hospitals — without the distance, the wait, or the intimidation.",
-    "Over more than a decade of practice, he has treated thousands of families across diabetes, hypertension, thyroid disorders, kidney and liver conditions, and general internal medicine — building a reputation for diagnoses that are thorough and advice that is honest.",
-    "He continues to see patients personally, believing that consistent, relationship-based care is what turns a hospital visit from a stressful event into a manageable one.",
+    "डॉ. सचिन जाधव यांनी हे रुग्णालय सुरू करताना एकच गोष्ट केंद्रस्थानी ठेवली: करंजा लाडमधील कुटुंबांनाही शहरातील उत्तम रुग्णालयांसारखी दर्जेदार, काळजीपूर्वक आणि नैतिक सेवा मिळाली पाहिजे.",
+    "दहा वर्षांहून अधिक अनुभवात त्यांनी मधुमेह, उच्च रक्तदाब, थायरॉईड, मूत्रपिंड व यकृताचे विकार तसेच सर्वसाधारण आंतररुग्ण चिकित्सा क्षेत्रात हजारो रुग्णांची काळजी घेतली आहे.",
+    "ते आजही अनेक रुग्णांना स्वतः भेटतात, कारण सातत्यपूर्ण आणि नातेसंबंधावर आधारित काळजी हीच उपचारांचा विश्वासार्ह आधार आहे असे त्यांचे मत आहे.",
   ],
   focusAreas: [
     "Internal Medicine & Diabetes Care",
@@ -73,65 +73,65 @@ export const doctor = {
 export const testimonials = [
   {
     quote:
-      "My father's diabetes was out of control for years. Dr. Jadhav didn't just prescribe — he sat with us, explained the reports, and built a plan we could actually follow.",
-    name: "Ramesh P.",
-    context: "Patient family, Karanja Lad",
+      "माझ्या वडिलांचा मधुमेह अनेक वर्षे नियंत्रणात नव्हता. डॉ. जाधव यांनी फक्त औषध दिले नाही, तर आमच्यासोबत बसून अहवाल समजावले आणि आम्हाला पाळता येईल अशी योजना तयार केली.",
+    name: "रमेश पी.",
+    context: "रुग्ण कुटुंब, करंजा लाड",
   },
   {
     quote:
-      "We reached the emergency ward at 2 AM. The staff were calm, fast, and kind — exactly what you need when you're frightened.",
-    name: "Sunita W.",
-    context: "Emergency care patient",
+      "रात्री २ वाजता आम्ही इमर्जन्सीत पोहोचलो. कर्मचारी शांत, जलद आणि सहकार्य करणारे होते — भीतीच्या वेळी नेमकी याच प्रकारची साथ हवी असते.",
+    name: "सुनीता डब्ल्यू.",
+    context: "आपत्कालीन सेवा रुग्ण",
   },
   {
     quote:
-      "Finally a hospital in Karanja that feels organised. Clean wards, clear billing, and a doctor who remembers your name.",
-    name: "Ashok D.",
-    context: "General ward patient",
+      "करंजामध्ये असे रुग्णालय मिळाले जे नीटनेटकं वाटतं. स्वच्छ वॉर्ड, स्पष्ट बिलिंग आणि नाव लक्षात ठेवणारे डॉक्टर — हे खूप महत्त्वाचं आहे.",
+    name: "अशोक डी.",
+    context: "सामान्य वॉर्ड रुग्ण",
   },
 ];
 
 export const faqs = [
   {
-    q: "Do I need an appointment for a general consultation?",
-    a: "Walk-ins are welcome during OPD hours, but booking ahead — by phone or through this website — means shorter waiting time and ensures Dr. Jadhav can review your prior records before you arrive.",
+    q: "सामान्य तपासणीसाठी अपॉइंटमेंट घ्यावी लागते का?",
+    a: "OPD वेळेत थेट येणे शक्य आहे, पण आधी फोनवर किंवा वेबसाइटवरून वेळ घेतल्यास प्रतीक्षा कमी होते आणि डॉक्टरांना तुमचे जुने अहवाल आधी पाहता येतात.",
   },
   {
-    q: "Is emergency care available at night?",
-    a: "Yes. Our emergency department, oxygen facility, and pharmacy operate 24 hours a day, every day of the year.",
+    q: "रात्री आपत्कालीन सेवा उपलब्ध आहे का?",
+    a: "होय. आमची आपत्कालीन सेवा, ऑक्सिजन सुविधा आणि फार्मसी वर्षभर २४ तास कार्यरत असतात.",
   },
   {
-    q: "Do you accept mediclaim / health insurance?",
-    a: "We assist with a wide range of mediclaim providers and will help you understand what's covered before any procedure begins — with no surprise billing.",
+    q: "मेडिक्लेम किंवा आरोग्यविमा स्वीकारता का?",
+    a: "आम्ही अनेक मेडिक्लेम योजनांमध्ये मदत करतो आणि कोणती सेवा कव्हर होते हे प्रक्रिया सुरू होण्यापूर्वी स्पष्ट समजावून सांगतो.",
   },
   {
-    q: "Can I get lab tests and X-rays done on site?",
-    a: "Yes. Digital X-ray and a 24-hour pathology lab are both on premises, so most diagnostics don't require a separate visit elsewhere.",
+    q: "इथेच लॅब तपासण्या आणि एक्स-रे करता येतात का?",
+    a: "होय. डिजिटल एक्स-रे आणि २४ तास पॅथॉलॉजी लॅब दोन्ही सुविधा रुग्णालयातच उपलब्ध आहेत.",
   },
   {
-    q: "How do I get a treatment plan for a specific condition?",
-    a: "Browse our Treatments section for an overview of common conditions we manage, then book a consultation — every plan is personalised after an in-person assessment.",
+    q: "विशिष्ट आजारासाठी उपचार योजना कशी मिळेल?",
+    a: "Treatments विभागात तुमच्या तक्रारीची माहिती पाहा आणि त्यानंतर सल्लामसलत बुक करा. प्रत्यक्ष तपासणीनंतरच वैयक्तिक योजना ठरवली जाते.",
   },
 ];
 
 export const facilities = [
-  { title: "24×7 Emergency", note: "Always open, always staffed" },
-  { title: "General Ward", note: "Clean, monitored recovery beds" },
-  { title: "Semi Special Room", note: "Added privacy and comfort" },
-  { title: "Oxygen Facility", note: "On-site, round the clock" },
-  { title: "Multipara Monitor", note: "Continuous vital tracking" },
-  { title: "ECG", note: "On-demand cardiac screening" },
-  { title: "Infusion Pump", note: "Precise, safe IV delivery" },
-  { title: "Glucometer", note: "Rapid blood sugar checks" },
-  { title: "Pulse Oximeter", note: "Continuous oxygen monitoring" },
-  { title: "Nebulizer", note: "Fast respiratory relief" },
-  { title: "Specialist Doctor Visits", note: "Consultants across disciplines" },
-  { title: "Panchakarma", note: "Traditional therapeutic care" },
-  { title: "24 Hour Pharmacy", note: "Medicines, any hour" },
-  { title: "Digital X-Ray", note: "On-site imaging, fast reports" },
-  { title: "24 Hour Pathology Lab", note: "Full diagnostics on premises" },
-  { title: "Mediclaim Support", note: "Guided insurance assistance" },
-  { title: "Physiotherapy", note: "Guided recovery & mobility" },
+  { title: "24×7 Emergency", note: "नेहमी सुरू, नेहमी कर्मचारी उपलब्ध" },
+  { title: "General Ward", note: "स्वच्छ आणि निरीक्षणाखालील रुग्णसेवा" },
+  { title: "Semi Special Room", note: "अधिक खाजगीपणा आणि आराम" },
+  { title: "Oxygen Facility", note: "रुग्णालयातच २४ तास ऑक्सिजन सुविधा" },
+  { title: "Multipara Monitor", note: "महत्त्वाच्या लक्षणांचे सातत्याने निरीक्षण" },
+  { title: "ECG", note: "आवश्यकतेनुसार हृदयाची तपासणी" },
+  { title: "Infusion Pump", note: "अचूक आणि सुरक्षित IV औषधपुरवठा" },
+  { title: "Glucometer", note: "रक्तातील साखरेची झटपट तपासणी" },
+  { title: "Pulse Oximeter", note: "ऑक्सिजनची पातळी सतत पाहणी" },
+  { title: "Nebulizer", note: "श्वसनाच्या त्रासात जलद मदत" },
+  { title: "Specialist Doctor Visits", note: "वेळोवेळी तज्ज्ञ सल्ला उपलब्ध" },
+  { title: "Panchakarma", note: "पारंपरिक उपचारांबाबत डॉक्टरांचे मार्गदर्शन" },
+  { title: "24 Hour Pharmacy", note: "औषधे कोणत्याही वेळी मिळण्याची सोय" },
+  { title: "Digital X-Ray", note: "रुग्णालयातच प्रतिमा व जलद अहवाल" },
+  { title: "24 Hour Pathology Lab", note: "संपूर्ण तपासण्या एका ठिकाणी" },
+  { title: "Mediclaim Support", note: "विमा प्रक्रियेत मदत" },
+  { title: "Physiotherapy", note: "पुनर्वसन आणि हालचालींसाठी मार्गदर्शन" },
 ];
 
 export const galleryImages = [

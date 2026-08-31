@@ -57,7 +57,7 @@ export default function Home() {
                 href="/treatments"
               className="text-link group hidden gap-2 font-ui text-[14px] font-medium text-bark sm:flex"
               >
-                View all treatments
+                  View all treatments
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </Link>
             </Reveal>

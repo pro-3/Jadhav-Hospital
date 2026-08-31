@@ -8,21 +8,21 @@ import { ShieldCheck, HeartHandshake, Stethoscope, Home } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `The story, mission, and values behind ${hospital.name} in ${hospital.location}.`,
+  description: `${hospital.name} ची स्थापना, मूल्ये आणि रुग्णकेंद्रित दृष्टिकोन ${hospital.location} येथे.`,
 };
 
 const values = [
-  { icon: ShieldCheck, title: "Ethical First", body: "Every recommendation is one we'd make to our own family — no unnecessary tests, no inflated bills." },
-  { icon: HeartHandshake, title: "Compassion in Practice", body: "Care isn't just clinical accuracy; it's how a patient feels the moment they walk through our doors." },
-  { icon: Stethoscope, title: "Clinical Rigor", body: "Modern diagnostics and evidence-based treatment, held to the same standard as larger city hospitals." },
-  { icon: Home, title: "Rooted in Karanja", body: "Built for this community specifically — accessible, affordable, and close to home." },
+  { icon: ShieldCheck, title: "Ethical First", body: "प्रत्येक सल्ला आपल्या घरच्या व्यक्तीसाठी असता तर जसा दिला असता, तसाच दिला जातो — अनावश्यक तपासणी नाही, अवाजवी बिल नाही." },
+  { icon: HeartHandshake, title: "Compassion in Practice", body: "काळजी ही केवळ अचूक उपचार नसते; रुग्णाला दारात पाऊल टाकताच मिळणारा विश्वासही तितकाच महत्त्वाचा असतो." },
+  { icon: Stethoscope, title: "Clinical Rigor", body: "आधुनिक तपासण्या आणि पुराव्यावर आधारित उपचार, शहरातील मोठ्या रुग्णालयांइतक्याच काटेकोरपणे दिले जातात." },
+  { icon: Home, title: "Rooted in Karanja", body: "हे रुग्णालय खास या परिसरासाठी उभे केले आहे — सहज उपलब्ध, परवडणारे आणि जवळचे." },
 ];
 
 const timeline = [
-  { year: "Founding", text: "Dr. Sachin Jadhav opens a small consultation practice in Karanja Lad, focused on internal medicine." },
-  { year: "Expansion", text: "The practice grows into a full multispeciality hospital with 24×7 emergency care and an on-site pharmacy." },
-  { year: "Diagnostics", text: "Digital X-ray and a 24-hour pathology lab are added, bringing full diagnostics under one roof." },
-  { year: "Today", text: "A trusted family hospital serving thousands of patients across Karanja Lad and neighbouring villages." },
+  { year: "Founding", text: "डॉ. सचिन जाधव यांनी करंजा लाडमध्ये लहान सल्ला केंद्रातून सुरुवात केली, आंतररुग्ण चिकित्सा केंद्रित सेवा देण्याच्या उद्देशाने." },
+  { year: "Expansion", text: "नंतर हे केंद्र २४×७ आपत्कालीन सेवा आणि रुग्णालयातील फार्मसीसह पूर्ण मल्टिस्पेशालिटी रुग्णालयात विकसित झाले." },
+  { year: "Diagnostics", text: "डिजिटल एक्स-रे आणि २४ तास पॅथॉलॉजी लॅब जोडल्यामुळे तपासण्यांची संपूर्ण सोय एका छताखाली उपलब्ध झाली." },
+  { year: "Today", text: "आज हे रुग्णालय करंजा लाड आणि आसपासच्या गावांतील हजारो कुटुंबांसाठी विश्वासार्ह आरोग्यसाथी आहे." },
 ];
 
 export default function AboutPage() {
